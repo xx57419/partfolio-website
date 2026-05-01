@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio Builder</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="#home">PORTFOLIO BUILDER</a>
+
+        <nav class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#builder">Builder</a>
+            <a href="#preview">Preview</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="section hero">
+            <div class="hero-copy">
+                <span class="eyebrow">NO-CODE PORTFOLIO GENERATOR</span>
+                <h1>Design the layout. Export the code.</h1>
+                <p>
+                    This project lets users visually build a portfolio website, choose colors and layout blocks,
+                    preview the result, and download the finished code.
+                </p>
+                <div class="hero-actions">
+                    <a class="primary-btn" href="#builder">Start Building</a>
+                    <a class="secondary-btn" href="#about">How It Works</a>
+                </div>
+            </div>
+
+            <div class="hero-visual" aria-hidden="true">
+                <span class="orb orb-one"></span>
+                <span class="orb orb-two"></span>
+
+                <div class="glass-card">
+                    <div class="mini-line wide"></div>
+                    <div class="mini-line"></div>
+                    <div class="mini-line short"></div>
+                    <div class="mini-grid">
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section">
+            <div class="section-heading">
+                <span class="eyebrow">ABOUT THIS PROJECT</span>
+                <h2>What the website is for</h2>
+                <p>
+                    The goal is to help people build a portfolio visually without writing the layout from scratch.
+                    They can arrange sections, edit text, change the theme, and export a ready-to-run website.
+                </p>
+            </div>
+
+            <div class="feature-grid">
+                <article class="feature-card">
+                    <h3>Visual building</h3>
+                    <p>Drag blocks into the layout and reorder them until the page looks right.</p>
+                </article>
+
+                <article class="feature-card">
+                    <h3>Live preview</h3>
+                    <p>See the portfolio update while you edit the content and styling.</p>
+                </article>
+
+                <article class="feature-card">
+                    <h3>Code export</h3>
+                    <p>Download a finished HTML file with the layout and design already built in.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="builder" class="section">
+            <div class="section-heading">
+                <span class="eyebrow">BUILDER</span>
+                <h2>Drag, edit, and shape the portfolio</h2>
+                <p>
+                    Add blocks to the canvas, edit the text directly, switch the colors, and export the final site.
+                </p>
+            </div>
+
+            <div class="builder-grid">
+                <aside class="panel">
+                    <h3>Blocks</h3>
+
+                    <div class="tool" draggable="true" data-template="hero">Hero section</div>
+                    <div class="tool" draggable="true" data-template="about">About section</div>
+                    <div class="tool" draggable="true" data-template="projects">Projects section</div>
+                    <div class="tool" draggable="true" data-template="contact">Contact section</div>
+                    <div class="tool" draggable="true" data-template="skills">Skills section</div>
+                    <div class="tool" draggable="true" data-template="image">Image section</div>
+                    <div class="tool" draggable="true" data-template="divider">Divider</div>
+
+                    <p class="small-note"> Drag one of these into the canvas on the right.
+                    </p>
+                </aside>
+
+                <section class="panel canvas-panel">
+                    <div class="panel-head">
+                        <h3>Canvas</h3>
+                        <span>Drop blocks here</span>
+                    </div>
+
+                    <div id="canvas" class="canvas"></div>
+                </section>
+
+                <aside class="panel settings-panel">
+                    <h3>Theme</h3>
+
+                    <label>
+                        Site title
+                        <input type="text" id="siteTitle" value="My Portfolio" />
+                    </label>
+
+                    <label>
+                        Accent color
+                        <input type="color" id="accentColor" value="#7c5cff" />
+                    </label>
+
+                    <label>
+                        Background color
+                        <input type="color" id="bgColor" value="#0f0f17" />
+                    </label>
+
+                    <label>
+                        Text color
+                        <input type="color" id="textColor" value="#f5f7ff" />
+                    </label>
+
+                    <label>
+                        Layout style
+                        <select id="layoutSelect">
+                        <option value="center">Centered</option>
+                        <option value="left">Left aligned</option>
+                        </select>
+                    </label>
+
+                    <button id="exportBtn" class="primary-btn full">Download HTML</button>
+                </aside>
+            </div>
+        </section>
+
+        <section id="preview" class="section">
+            <div class="section-heading">
+                <span class="eyebrow">PREVIEW</span>
+                <h2>Live output</h2>
+                <p>What you see here is what gets exported.</p>
+            </div>
+
+            <div class="preview-frame">
+                <div class="preview-bar">
+                    <strong id="previewTitle">My Portfolio</strong>
+                    <span>Home · About · Projects · Contact</span>
+                </div>
+                <div id="previewStage" class="preview-stage"></div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
